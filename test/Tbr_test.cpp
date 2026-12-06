@@ -66,8 +66,14 @@ TEST(TBR, copiesChangeSlot)
     xad::AD c;
     c = b;
 
+#if defined(XAD_LINEAR_SLOTS) || defined(XAD_COPY_ELISION)
+    // copies share the slot of their source in these modes
+    EXPECT_THAT(a.getSlot(), Eq(b.getSlot()));
+    EXPECT_THAT(b.getSlot(), Eq(c.getSlot()));
+#else
     EXPECT_THAT(a.getSlot(), Ne(b.getSlot()));
     EXPECT_THAT(b.getSlot(), Ne(c.getSlot()));
+#endif
 }
 
 TEST(TBR, movesDoNotChangeSlotAndKeepValue)
